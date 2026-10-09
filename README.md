@@ -4,6 +4,10 @@ TypeScript types for the Wynncraft API.
 These types were generated using [OpenAPI TypeScript](https://openapi-ts.dev) from the
 [Wynncraft API OpenAPI Schema](https://docs.wynncraft.com/openapi.json).
 
+> [!NOTE]
+> This package's versioning will generally follow Wynncraft API's versions, except for minor API updates that were not
+> assigned a version number.
+
 # Building
 Note: Steps 1 and 2 are needed only during initial setup and when the Wynncraft API changes.
 

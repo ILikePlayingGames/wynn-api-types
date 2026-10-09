@@ -21,7 +21,7 @@ export interface paths {
          *     Online player list is subject to [Access Rules](/privacy), which can hide some players from the list. Rely on the field `total` to have the accurate player count.
          *     </Warning>
          */
-        get: operations['list-online-players'];
+        get: operations['player_listOnlinePlayers'];
         put?: never;
         post?: never;
         delete?: never;
@@ -49,7 +49,7 @@ export interface paths {
          *
          *     Data returned here depends on the accounts you used to join Wynncraft. Those accounts represent who we think you are and are used for account-aware features such as store auto-login and map live position viewing.
          */
-        get: operations['get-player-identity'];
+        get: operations['player_getPlayerIdentity'];
         put?: never;
         post?: never;
         delete?: never;
@@ -80,7 +80,7 @@ export interface paths {
          *
          *     Returns the player's characters keyed by character UUID.
          */
-        get: operations['list-player-characters'];
+        get: operations['player_listPlayerCharacters'];
         put?: never;
         post?: never;
         delete?: never;
@@ -111,7 +111,7 @@ export interface paths {
          *
          *     Returns the full stat payload for a single character.
          */
-        get: operations['get-player-character'];
+        get: operations['player_getPlayerCharacter'];
         put?: never;
         post?: never;
         delete?: never;
@@ -144,7 +144,7 @@ export interface paths {
          *     - [GET /ability/tree/{tree}](api:GET/ability/tree/{tree})
          *     - [GET /ability/map/{tree}](api:GET/ability/map/{tree})
          */
-        get: operations['get-player-character-abilities'];
+        get: operations['player_getPlayerCharacterAbilities'];
         put?: never;
         post?: never;
         delete?: never;
@@ -176,7 +176,7 @@ export interface paths {
          *     The `profiles` object contains the player profiles that belong to the authorizing user. Access-rule bypass through OAuth2 only applies to those linked profiles when the user granted permission for it.
          *     </Info>
          */
-        get: operations['get-oauth-identity'];
+        get: operations['oAuth2_getOauthIdentity'];
         put?: never;
         post?: never;
         delete?: never;
@@ -215,7 +215,7 @@ export interface paths {
          *
          *     Only `S256` PKCE is supported.
          */
-        post: operations['exchange-oauth-token'];
+        post: operations['oAuth2_exchangeOauthToken'];
         delete?: never;
         options?: never;
         head?: never;
@@ -235,7 +235,7 @@ export interface paths {
          *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
-        get: operations['list-guilds'];
+        get: operations['guild_listGuilds'];
         put?: never;
         post?: never;
         delete?: never;
@@ -260,7 +260,7 @@ export interface paths {
          *     The `resources` field is refreshed every <Badge intent="warning" minimal>1 minute</Badge>. All other territory fields continue to refresh every <Badge intent="success" minimal>10 seconds</Badge>.
          *     </Warning>
          */
-        get: operations['list-guild-territories'];
+        get: operations['guild_listGuildTerritories'];
         put?: never;
         post?: never;
         delete?: never;
@@ -286,7 +286,7 @@ export interface paths {
          *
          *     Use this endpoint to inspect public guild season rules, including SR gain values and reward thresholds.
          */
-        get: operations['list-guild-seasons'];
+        get: operations['guild_listGuildSeasons'];
         put?: never;
         post?: never;
         delete?: never;
@@ -314,7 +314,7 @@ export interface paths {
          *
          *     Use the `identifier` query parameter with either `username` or `uuid` to control how guild members are identified in the response.
          */
-        get: operations['get-guild-by-prefix'];
+        get: operations['guild_getGuildByPrefix'];
         put?: never;
         post?: never;
         delete?: never;
@@ -337,7 +337,7 @@ export interface paths {
          *     </Note>
          *     Use the `identifier` query parameter with either `username` or `uuid` to control how guild members are identified in the response.
          */
-        get: operations['get-guild-by-uuid'];
+        get: operations['guild_getGuildByUuid'];
         put?: never;
         post?: never;
         delete?: never;
@@ -361,7 +361,7 @@ export interface paths {
          *     Name queries are case-insensitive.
          *     Use the `identifier` query parameter with either `username` or `uuid` to control how guild members are identified in the response.
          */
-        get: operations['get-guild-by-name'];
+        get: operations['guild_getGuildByName'];
         put?: never;
         post?: never;
         delete?: never;
@@ -395,7 +395,7 @@ export interface paths {
          *     Enum values in these docs are based on the item metadata available on April 23, 2026. New item content can add or change values over time.
          *     </Footer>
          */
-        get: operations['list-items'];
+        get: operations['item_listItems'];
         put?: never;
         post?: never;
         delete?: never;
@@ -431,7 +431,7 @@ export interface paths {
          *     Enum values in these docs are based on the item metadata available on April 23, 2026. New item content can add or change values over time.
          *     </Footer>
          */
-        post: operations['search-items'];
+        post: operations['item_searchItems'];
         delete?: never;
         options?: never;
         head?: never;
@@ -457,7 +457,7 @@ export interface paths {
          *     Enum values in these docs are based on the item metadata available on April 23, 2026. New item content can add or change values over time.
          *     </Footer>
          */
-        get: operations['quick-search-items'];
+        get: operations['item_quickSearchItems'];
         put?: never;
         post?: never;
         delete?: never;
@@ -484,7 +484,7 @@ export interface paths {
          *
          *     This endpoint uses the generic pagination response format unless `full_result` is present.
          */
-        get: operations['list-recipes'];
+        get: operations['item_listRecipes'];
         put?: never;
         post?: never;
         delete?: never;
@@ -513,7 +513,7 @@ export interface paths {
          *
          *     For range filters, an integer checks whether that value falls inside the stored recipe range. A one-value list behaves the same way. A two-value list matches any recipe whose stored range overlaps the requested range.
          */
-        post: operations['search-recipes'];
+        post: operations['item_searchRecipes'];
         delete?: never;
         options?: never;
         head?: never;
@@ -538,7 +538,7 @@ export interface paths {
          *     Prefer `?static` when you only need the static lookup map. The default response also includes website-oriented filter groupings used by the item guide.
          *     </Info>
          */
-        get: operations['get-item-metadata'];
+        get: operations['item_getItemMetadata'];
         put?: never;
         post?: never;
         delete?: never;
@@ -560,7 +560,7 @@ export interface paths {
          *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
-        get: operations['list-item-sets'];
+        get: operations['item_listItemSets'];
         put?: never;
         post?: never;
         delete?: never;
@@ -589,7 +589,7 @@ export interface paths {
          *     - [GET /ability/map/{tree}](api:GET/ability/map/{tree})
          *     - [GET /player/{username}/characters/{uuid}/abilities](api:GET/player/{username}/characters/{uuid}/abilities)
          */
-        get: operations['get-ability-tree'];
+        get: operations['ability_getAbilityTree'];
         put?: never;
         post?: never;
         delete?: never;
@@ -620,7 +620,7 @@ export interface paths {
          *
          *     The map structure is shared with [GET /player/{username}/characters/{uuid}/abilities](api:GET/player/{username}/characters/{uuid}/abilities).
          */
-        get: operations['get-ability-map'];
+        get: operations['ability_getAbilityMap'];
         put?: never;
         post?: never;
         delete?: never;
@@ -644,7 +644,7 @@ export interface paths {
          *
          *     Ability and aspect responses use the [API Markup parser](/welcome#api-markup-parser).
          */
-        get: operations['list-aspects'];
+        get: operations['ability_listAspects'];
         put?: never;
         post?: never;
         delete?: never;
@@ -666,7 +666,7 @@ export interface paths {
          *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
-        get: operations['list-classes'];
+        get: operations['classes_listClasses'];
         put?: never;
         post?: never;
         delete?: never;
@@ -688,7 +688,7 @@ export interface paths {
          *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
-        get: operations['get-class'];
+        get: operations['classes_getClass'];
         put?: never;
         post?: never;
         delete?: never;
@@ -710,7 +710,7 @@ export interface paths {
          *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
-        get: operations['list-map-markers'];
+        get: operations['map_listMapMarkers'];
         put?: never;
         post?: never;
         delete?: never;
@@ -736,7 +736,7 @@ export interface paths {
          *     Try it will not return usable data for this route. It depends on authentication and IP-aware context, so test it against the live API outside the docs.
          *     </Warning>
          */
-        get: operations['list-player-locations'];
+        get: operations['map_listPlayerLocations'];
         put?: never;
         post?: never;
         delete?: never;
@@ -760,7 +760,7 @@ export interface paths {
          *
          *     The `schedule` field only contains the next visible run. The current schedule window is <Badge intent="success" minimal>15 minutes</Badge>. When no run starts inside that visibility window, `schedule` is `null`.
          */
-        get: operations['list-world-events'];
+        get: operations['map_listWorldEvents'];
         put?: never;
         post?: never;
         delete?: never;
@@ -786,7 +786,7 @@ export interface paths {
          *     Use `level` to preview rewards for a specific level. The API picks the highest available preview threshold that does not exceed the requested level. If none match, it falls back to the lowest available threshold.
          *     </Info>
          */
-        get: operations['list-map-camps'];
+        get: operations['map_listMapCamps'];
         put?: never;
         post?: never;
         delete?: never;
@@ -812,7 +812,7 @@ export interface paths {
          *     Use `level` to preview rewards for a specific level. The API picks the highest available preview threshold that does not exceed the requested level. If none match, it falls back to the lowest available threshold.
          *     </Info>
          */
-        get: operations['list-map-raids'];
+        get: operations['map_listMapRaids'];
         put?: never;
         post?: never;
         delete?: never;
@@ -838,7 +838,7 @@ export interface paths {
          *     Use `level` to preview rewards for a specific level. The API picks the highest available preview threshold that does not exceed the requested level. If none match, it falls back to the lowest available threshold.
          *     </Info>
          */
-        get: operations['list-map-loot-pools'];
+        get: operations['map_listMapLootPools'];
         put?: never;
         post?: never;
         delete?: never;
@@ -862,7 +862,7 @@ export interface paths {
          *
          *     `type` distinguishes normal node spots from wall and corner placements used by the web map.
          */
-        get: operations['list-gathering-nodes'];
+        get: operations['map_listGatheringNodes'];
         put?: never;
         post?: never;
         delete?: never;
@@ -884,7 +884,7 @@ export interface paths {
          *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
-        get: operations['get-quest-count'];
+        get: operations['map_getQuestCount'];
         put?: never;
         post?: never;
         delete?: never;
@@ -910,7 +910,7 @@ export interface paths {
          *
          *     Player results are limited to 20 entries and guild results are limited to 50 entries.
          */
-        get: operations['global-search'];
+        get: operations['search_globalSearch'];
         put?: never;
         post?: never;
         delete?: never;
@@ -934,7 +934,7 @@ export interface paths {
          *
          *     Use this list to know which leaderboard types can be requested from `GET /leaderboards/{lb_type}`.
          */
-        get: operations['list-leaderboard-types'];
+        get: operations['leaderboards_listLeaderboardTypes'];
         put?: never;
         post?: never;
         delete?: never;
@@ -972,7 +972,7 @@ export interface paths {
          *
          *     `previousRanking` is stored daily depending on player activity. Subtracting `previousRanking` from the current ranking gives the player's leaderboard progression.
          */
-        get: operations['get-leaderboard'];
+        get: operations['leaderboards_getLeaderboard'];
         put?: never;
         post?: never;
         delete?: never;
@@ -1000,7 +1000,7 @@ export interface paths {
          *     Poll articles can include `question` content blocks. In those blocks, `content` can be either a plain string or a structured question object with answer options and requirements.
          *     </Info>
          */
-        get: operations['fetch-publisher-article'];
+        get: operations['news_fetchPublisherArticle'];
         put?: never;
         post?: never;
         delete?: never;
@@ -1029,7 +1029,7 @@ export interface paths {
          *     </Info>
          *     This endpoint uses the generic pagination response format.
          */
-        get: operations['list-publisher-articles'];
+        get: operations['news_listPublisherArticles'];
         put?: never;
         post?: never;
         delete?: never;
@@ -1051,7 +1051,7 @@ export interface paths {
          *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
-        get: operations['list-publisher-videos'];
+        get: operations['news_listPublisherVideos'];
         put?: never;
         post?: never;
         delete?: never;
@@ -1075,7 +1075,7 @@ export interface paths {
          *
          *     Returns the latest legacy forum news.
          */
-        get: operations['list-latest-news'];
+        get: operations['news_listLatestNews'];
         put?: never;
         post?: never;
         delete?: never;
@@ -1109,7 +1109,7 @@ export interface paths {
          *     Use `fullResult` to include full character data. The `characters` object uses the same structure as [GET /player/{username}/characters/{uuid}](api:GET/player/{username}/characters/{uuid}).
          *     </Info>
          */
-        get: operations['get-player'];
+        get: operations['player_getPlayer'];
         put?: never;
         post?: never;
         delete?: never;
@@ -2524,7 +2524,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    'list-online-players': {
+    player_listOnlinePlayers: {
         parameters: {
             query?: {
                 /** @description Switches player descriptor between either their username or their uuid. */
@@ -2549,7 +2549,7 @@ export interface operations {
             };
         };
     };
-    'get-player-identity': {
+    player_getPlayerIdentity: {
         parameters: {
             query?: never;
             header?: never;
@@ -2580,7 +2580,7 @@ export interface operations {
             };
         };
     };
-    'list-player-characters': {
+    player_listPlayerCharacters: {
         parameters: {
             query?: never;
             header?: never;
@@ -2641,7 +2641,7 @@ export interface operations {
             };
         };
     };
-    'get-player-character': {
+    player_getPlayerCharacter: {
         parameters: {
             query?: never;
             header?: never;
@@ -2701,7 +2701,7 @@ export interface operations {
             };
         };
     };
-    'get-player-character-abilities': {
+    player_getPlayerCharacterAbilities: {
         parameters: {
             query?: never;
             header?: never;
@@ -2761,7 +2761,7 @@ export interface operations {
             };
         };
     };
-    'get-oauth-identity': {
+    oAuth2_getOauthIdentity: {
         parameters: {
             query?: never;
             header?: never;
@@ -2781,7 +2781,7 @@ export interface operations {
             };
         };
     };
-    'exchange-oauth-token': {
+    oAuth2_exchangeOauthToken: {
         parameters: {
             query?: never;
             header?: never;
@@ -2805,7 +2805,7 @@ export interface operations {
             };
         };
     };
-    'list-guilds': {
+    guild_listGuilds: {
         parameters: {
             query?: {
                 /** @description Switches player descriptor between either their username or their uuid. */
@@ -2828,7 +2828,7 @@ export interface operations {
             };
         };
     };
-    'list-guild-territories': {
+    guild_listGuildTerritories: {
         parameters: {
             query?: never;
             header?: never;
@@ -2859,7 +2859,7 @@ export interface operations {
             };
         };
     };
-    'list-guild-seasons': {
+    guild_listGuildSeasons: {
         parameters: {
             query?: never;
             header?: never;
@@ -2879,7 +2879,7 @@ export interface operations {
             };
         };
     };
-    'get-guild-by-prefix': {
+    guild_getGuildByPrefix: {
         parameters: {
             query?: {
                 /** @description Switches player descriptor between either their username or their uuid. */
@@ -2922,7 +2922,7 @@ export interface operations {
             };
         };
     };
-    'get-guild-by-uuid': {
+    guild_getGuildByUuid: {
         parameters: {
             query?: {
                 /** @description Switches player descriptor between either their username or their uuid. */
@@ -2956,7 +2956,7 @@ export interface operations {
             };
         };
     };
-    'get-guild-by-name': {
+    guild_getGuildByName: {
         parameters: {
             query?: {
                 /** @description Switches player descriptor between either their username or their uuid. */
@@ -2990,7 +2990,7 @@ export interface operations {
             };
         };
     };
-    'list-items': {
+    item_listItems: {
         parameters: {
             query?: {
                 page?: number;
@@ -3014,7 +3014,7 @@ export interface operations {
             };
         };
     };
-    'search-items': {
+    item_searchItems: {
         parameters: {
             query?: {
                 page?: number;
@@ -3060,7 +3060,7 @@ export interface operations {
             };
         };
     };
-    'quick-search-items': {
+    item_quickSearchItems: {
         parameters: {
             query?: never;
             header?: never;
@@ -3091,7 +3091,7 @@ export interface operations {
             };
         };
     };
-    'list-recipes': {
+    item_listRecipes: {
         parameters: {
             query?: {
                 page?: number;
@@ -3115,7 +3115,7 @@ export interface operations {
             };
         };
     };
-    'search-recipes': {
+    item_searchRecipes: {
         parameters: {
             query?: {
                 page?: number;
@@ -3161,7 +3161,7 @@ export interface operations {
             };
         };
     };
-    'get-item-metadata': {
+    item_getItemMetadata: {
         parameters: {
             query?: {
                 /** @description Presence-based flag that returns only the static metadata payload. Prefer sending it as `?static`. `?static=` is also accepted. */
@@ -3184,7 +3184,7 @@ export interface operations {
             };
         };
     };
-    'list-item-sets': {
+    item_listItemSets: {
         parameters: {
             query?: never;
             header?: never;
@@ -3206,7 +3206,7 @@ export interface operations {
             };
         };
     };
-    'get-ability-tree': {
+    ability_getAbilityTree: {
         parameters: {
             query?: never;
             header?: never;
@@ -3237,7 +3237,7 @@ export interface operations {
             };
         };
     };
-    'get-ability-map': {
+    ability_getAbilityMap: {
         parameters: {
             query?: never;
             header?: never;
@@ -3268,7 +3268,7 @@ export interface operations {
             };
         };
     };
-    'list-aspects': {
+    ability_listAspects: {
         parameters: {
             query?: never;
             header?: never;
@@ -3299,7 +3299,7 @@ export interface operations {
             };
         };
     };
-    'list-classes': {
+    classes_listClasses: {
         parameters: {
             query?: never;
             header?: never;
@@ -3330,7 +3330,7 @@ export interface operations {
             };
         };
     };
-    'get-class': {
+    classes_getClass: {
         parameters: {
             query?: never;
             header?: never;
@@ -3370,7 +3370,7 @@ export interface operations {
             };
         };
     };
-    'list-map-markers': {
+    map_listMapMarkers: {
         parameters: {
             query?: never;
             header?: never;
@@ -3390,7 +3390,7 @@ export interface operations {
             };
         };
     };
-    'list-player-locations': {
+    map_listPlayerLocations: {
         parameters: {
             query?: never;
             header?: never;
@@ -3419,7 +3419,7 @@ export interface operations {
             };
         };
     };
-    'list-world-events': {
+    map_listWorldEvents: {
         parameters: {
             query?: never;
             header?: never;
@@ -3439,7 +3439,7 @@ export interface operations {
             };
         };
     };
-    'list-map-camps': {
+    map_listMapCamps: {
         parameters: {
             query?: {
                 /** @description Preview level used when rendering loot-pool rewards. Invalid values are ignored. */
@@ -3462,7 +3462,7 @@ export interface operations {
             };
         };
     };
-    'list-map-raids': {
+    map_listMapRaids: {
         parameters: {
             query?: {
                 /** @description Preview level used when rendering loot-pool rewards. Invalid values are ignored. */
@@ -3485,7 +3485,7 @@ export interface operations {
             };
         };
     };
-    'list-map-loot-pools': {
+    map_listMapLootPools: {
         parameters: {
             query?: {
                 /** @description Preview level used when rendering loot-pool rewards. Invalid values are ignored. */
@@ -3508,7 +3508,7 @@ export interface operations {
             };
         };
     };
-    'list-gathering-nodes': {
+    map_listGatheringNodes: {
         parameters: {
             query?: never;
             header?: never;
@@ -3528,7 +3528,7 @@ export interface operations {
             };
         };
     };
-    'get-quest-count': {
+    map_getQuestCount: {
         parameters: {
             query?: never;
             header?: never;
@@ -3548,7 +3548,7 @@ export interface operations {
             };
         };
     };
-    'global-search': {
+    search_globalSearch: {
         parameters: {
             query?: {
                 /** @description Restrict global search to one result category. */
@@ -3591,7 +3591,7 @@ export interface operations {
             };
         };
     };
-    'list-leaderboard-types': {
+    leaderboards_listLeaderboardTypes: {
         parameters: {
             query?: never;
             header?: never;
@@ -3611,7 +3611,7 @@ export interface operations {
             };
         };
     };
-    'get-leaderboard': {
+    leaderboards_getLeaderboard: {
         parameters: {
             query?: {
                 /** @description Defaults to 100. */
@@ -3648,7 +3648,7 @@ export interface operations {
             };
         };
     };
-    'fetch-publisher-article': {
+    news_fetchPublisherArticle: {
         parameters: {
             query?: never;
             header?: never;
@@ -3681,7 +3681,7 @@ export interface operations {
             };
         };
     };
-    'list-publisher-articles': {
+    news_listPublisherArticles: {
         parameters: {
             query?: {
                 page?: number;
@@ -3705,7 +3705,7 @@ export interface operations {
             };
         };
     };
-    'list-publisher-videos': {
+    news_listPublisherVideos: {
         parameters: {
             query?: never;
             header?: never;
@@ -3727,7 +3727,7 @@ export interface operations {
             };
         };
     };
-    'list-latest-news': {
+    news_listLatestNews: {
         parameters: {
             query?: never;
             header?: never;
@@ -3747,7 +3747,7 @@ export interface operations {
             };
         };
     };
-    'get-player': {
+    player_getPlayer: {
         parameters: {
             query?: {
                 /** @description Presence-based flag that expands responses. Send it without a value as `?fullResult`. Using `?fullResult=true` or `?fullResult=false` is not accepted. */

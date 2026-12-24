@@ -14,7 +14,7 @@ export interface paths {
         /**
          * List online players
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>30 seconds</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>30 seconds</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     <Warning>
@@ -40,7 +40,7 @@ export interface paths {
         /**
          * Who Am I
          * @description <Note>
-         *     This endpoint is not cached.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is not cached. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     <Warning>
@@ -68,7 +68,7 @@ export interface paths {
         /**
          * List a player's characters
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     <Warning>
@@ -99,7 +99,7 @@ export interface paths {
         /**
          * Get detailed character data
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     <Warning>
@@ -110,6 +110,8 @@ export interface paths {
          *     </Info>
          *
          *     Returns the full stat payload for a single character.
+         *     The `timeTrials` field includes live trials the character completed. Completed trials count toward content completion.
+         *     The `quests` field is an array of completed quest display names. Quest progress is matched to the game quest ID, so a completed quest previously listed as `Realm of Light II - Taproot` is now listed as `Taproot`. For recognized quests, the saved stage must be greater than the quest's last stage to count as complete.
          */
         get: operations['player_getPlayerCharacter'];
         put?: never;
@@ -130,7 +132,7 @@ export interface paths {
         /**
          * Get character ability map
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="warning" minimal>10 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="warning" minimal>10 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *     <Warning>
          *     Ability Tree is subject to [Access Rules](/privacy), which can make it unavailable.
@@ -232,7 +234,7 @@ export interface paths {
         /**
          * List guilds
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
         get: operations['guild_listGuilds'];
@@ -254,7 +256,7 @@ export interface paths {
         /**
          * List territories
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>10 seconds</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>10 seconds</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *     <Warning>
          *     The `resources` field is refreshed every <Badge intent="warning" minimal>1 minute</Badge>. All other territory fields continue to refresh every <Badge intent="success" minimal>10 seconds</Badge>.
@@ -279,7 +281,7 @@ export interface paths {
         /**
          * List guild seasons
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="warning" minimal>10 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="warning" minimal>10 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Only enabled seasons whose `initDate` is in the past are returned.
@@ -305,7 +307,7 @@ export interface paths {
         /**
          * Get guild by prefix
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *     <Info>
          *     Prefix lookups can return `300 MultipleObjectsReturned` with a multi-selector response when more than one guild matches the query.
@@ -313,6 +315,7 @@ export interface paths {
          *     Prefix queries are useful when your input is a guild tag rather than a full guild name.
          *
          *     Use the `identifier` query parameter with either `username` or `uuid` to control how guild members are identified in the response.
+         *     Member entries include player rank details. The online count excludes vanished members. Member content completion uses the same calculation as player profiles.
          */
         get: operations['guild_getGuildByPrefix'];
         put?: never;
@@ -333,9 +336,10 @@ export interface paths {
         /**
          * Get guild by UUID
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *     Use the `identifier` query parameter with either `username` or `uuid` to control how guild members are identified in the response.
+         *     Member entries include player rank details. The online count excludes vanished members. Member content completion uses the same calculation as player profiles.
          */
         get: operations['guild_getGuildByUuid'];
         put?: never;
@@ -356,10 +360,11 @@ export interface paths {
         /**
          * Get guild by name
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>GUILD</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *     Name queries are case-insensitive.
          *     Use the `identifier` query parameter with either `username` or `uuid` to control how guild members are identified in the response.
+         *     Member entries include player rank details. The online count excludes vanished members. Member content completion uses the same calculation as player profiles.
          */
         get: operations['guild_getGuildByName'];
         put?: never;
@@ -380,7 +385,7 @@ export interface paths {
         /**
          * List item database entries
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Items use the [API Markup parser](/welcome#api-markup-parser) for Major IDs.
@@ -416,7 +421,7 @@ export interface paths {
         /**
          * Search item database
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Filters can be empty and do not always need to be present in the payload. To understand the endpoint better, try the official Wynncraft item guide while monitoring the network tab in your browser devtools.
@@ -448,7 +453,7 @@ export interface paths {
         /**
          * Quick item search
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Items use the [API Markup parser](/welcome#api-markup-parser) for Major IDs.
@@ -476,7 +481,7 @@ export interface paths {
         /**
          * List recipe database entries
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *     <Info>
          *     `full_result` bypasses pagination and returns the full raw array instead of the paginated object.
@@ -505,7 +510,7 @@ export interface paths {
         /**
          * Search recipe database
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *     <Info>
          *     `full_result` bypasses pagination and returns the full raw array instead of the paginated object.
@@ -530,7 +535,7 @@ export interface paths {
         /**
          * Get item filter metadata
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>3 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>3 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *     Returns all available filters for advanced item search. If you need an exact filter or lookup key, this endpoint is the authoritative source.
          *
@@ -557,7 +562,7 @@ export interface paths {
         /**
          * List item sets
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>ITEMS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
         get: operations['item_listItemSets'];
@@ -579,7 +584,7 @@ export interface paths {
         /**
          * Get class ability tree
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Ability and aspect responses use the [API Markup parser](/welcome#api-markup-parser).
@@ -608,7 +613,7 @@ export interface paths {
         /**
          * Get class ability tree map
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Ability and aspect responses use the [API Markup parser](/welcome#api-markup-parser).
@@ -639,7 +644,7 @@ export interface paths {
         /**
          * List aspects for a class
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Ability and aspect responses use the [API Markup parser](/welcome#api-markup-parser).
@@ -663,7 +668,7 @@ export interface paths {
         /**
          * List classes
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
         get: operations['classes_listClasses'];
@@ -685,7 +690,7 @@ export interface paths {
         /**
          * Get class detail
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
         get: operations['classes_getClass'];
@@ -707,7 +712,7 @@ export interface paths {
         /**
          * List map markers
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
         get: operations['map_listMapMarkers'];
@@ -729,7 +734,7 @@ export interface paths {
         /**
          * List visible player locations
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>15 seconds</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>15 seconds</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     <Warning>
@@ -755,7 +760,7 @@ export interface paths {
         /**
          * List world events
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     The `schedule` field only contains the next visible run. The current schedule window is <Badge intent="success" minimal>15 minutes</Badge>. When no run starts inside that visibility window, `schedule` is `null`.
@@ -779,7 +784,7 @@ export interface paths {
         /**
          * List map camps
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>1 minute</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>1 minute</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     <Info>
@@ -805,7 +810,7 @@ export interface paths {
         /**
          * List map raids
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>1 minute</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>1 minute</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     <Info>
@@ -831,7 +836,7 @@ export interface paths {
         /**
          * List map loot pools
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     <Info>
@@ -857,12 +862,36 @@ export interface paths {
         /**
          * List gathering nodes
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     `type` distinguishes normal node spots from wall and corner placements used by the web map.
          */
         get: operations['map_listGatheringNodes'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/map/time-trials': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List time trials
+         * @description <Note>
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     </Note>
+         *
+         *     Lists live time trials ordered by level and name. The location is the starting NPC position, and time limits and medal thresholds are in seconds.
+         */
+        get: operations['map_listTimeTrials'];
         put?: never;
         post?: never;
         delete?: never;
@@ -881,7 +910,7 @@ export interface paths {
         /**
          * Get total quest count
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>MAP</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
         get: operations['map_getQuestCount'];
@@ -903,7 +932,7 @@ export interface paths {
         /**
          * Search across public resources
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="warning" minimal>10 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="warning" minimal>10 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Item results use the same structure as item responses.
@@ -929,7 +958,7 @@ export interface paths {
         /**
          * List leaderboard types
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="warning" minimal>10 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>LEADERBOARDS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="warning" minimal>10 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>LEADERBOARDS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Use this list to know which leaderboard types can be requested from `GET /leaderboards/{lb_type}`.
@@ -953,7 +982,7 @@ export interface paths {
         /**
          * Get leaderboard entries
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="warning" minimal>10 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>LEADERBOARDS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="warning" minimal>10 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>LEADERBOARDS</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Leaderboards update every 10 minutes for online players. Players who go offline between update intervals are flagged to update on the next interval.
@@ -971,6 +1000,7 @@ export interface paths {
          *     Raid leaderboards include a score and gambits used. Completion starts at 200, then adds +10, +20, or +30 for each gambit.
          *
          *     `previousRanking` is stored daily depending on player activity. Subtracting `previousRanking` from the current ranking gives the player's leaderboard progression.
+         *     Content completion scores match quest progress by game quest ID and include completed live time trials. Where available, `characterData.timeTrials` includes the character's trial records.
          */
         get: operations['leaderboards_getLeaderboard'];
         put?: never;
@@ -991,7 +1021,7 @@ export interface paths {
         /**
          * Fetch a published article
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Article content uses standard Markdown syntax alongside Discord-specific syntax such as timestamps. See Discord Markdown and timestamp formatting for supported syntax.
@@ -999,6 +1029,7 @@ export interface paths {
          *     <Info>
          *     Poll articles can include `question` content blocks. In those blocks, `content` can be either a plain string or a structured question object with answer options and requirements.
          *     </Info>
+         *     Article tags are returned in `tags`.
          */
         get: operations['news_fetchPublisherArticle'];
         put?: never;
@@ -1019,7 +1050,7 @@ export interface paths {
         /**
          * List published articles
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Lists published articles.
@@ -1028,10 +1059,36 @@ export interface paths {
          *     Use `article` to return every published article type in the same response.
          *     </Info>
          *     This endpoint uses the generic pagination response format.
+         *     Article tags are returned in `tags`.
          */
         get: operations['news_listPublisherArticles'];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/publisher/articles/search/{article_type}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Search published articles
+         * @description <Note>
+         *     Public results are cached for <Badge intent="success" minimal>10 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     </Note>
+         *
+         *     Searches article titles by case-insensitive partial match and can filter by tags. An article matches when it has any of the requested supported tags. Omit both filters to list articles of the requested type. Use `article` to search across all article types.
+         *     This endpoint uses the generic pagination response format and returns up to 10 articles per page, with pinned articles first and then newest first.
+         */
+        post: operations['news_searchPublisherArticles'];
         delete?: never;
         options?: never;
         head?: never;
@@ -1048,7 +1105,7 @@ export interface paths {
         /**
          * List featured videos
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          */
         get: operations['news_listPublisherVideos'];
@@ -1070,7 +1127,7 @@ export interface paths {
         /**
          * Get legacy news
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="error" minimal>1 hour</Badge> in the <Badge intent="success" minimal>SHARED</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>SHARED</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     Returns the latest legacy forum news.
@@ -1094,7 +1151,7 @@ export interface paths {
         /**
          * Get player profile
          * @description <Note>
-         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source.   See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
+         *     This endpoint is cached for <Badge intent="success" minimal>2 minutes</Badge> in the <Badge intent="warning" minimal>USER</Badge> cache source. See [Caching](/welcome#caching). <Indent></Indent> This endpoint belongs to the <Badge intent="warning" minimal>PLAYER</Badge> rate-limit bucket. See [Throttling and Rate Limits](/welcome#throttling-and-rate-limits).
          *     </Note>
          *
          *     <Warning>
@@ -1108,6 +1165,7 @@ export interface paths {
          *     <Info>
          *     Use `fullResult` to include full character data. The `characters` object uses the same structure as [GET /player/{username}/characters/{uuid}](api:GET/player/{username}/characters/{uuid}).
          *     </Info>
+         *     The `globalData.timeTrials` field counts completed live trials across characters and shows the best time and highest medal count for each trial. Completed trials count toward content completion.
          */
         get: operations['player_getPlayer'];
         put?: never;
@@ -1229,6 +1287,21 @@ export interface components {
             total: number;
             list: components['schemas']['RaidList'];
         };
+        /** TimeTrialProgressList */
+        TimeTrialProgressList: {
+            medals?: number;
+            /** @description Best completion time in milliseconds. */
+            bestTime?: number | null;
+        };
+        /** TimeTrialProgress */
+        TimeTrialProgress: {
+            /** @description Number of live trials completed. In player-wide stats, the same trial can count once per character. */
+            total: number;
+            /** @description Records keyed by the trial display name. */
+            list: {
+                [key: string]: components['schemas']['TimeTrialProgressList'];
+            };
+        };
         /** RaidStats */
         RaidStats: {
             damageTaken: number;
@@ -1253,6 +1326,7 @@ export interface components {
             dungeons: components['schemas']['DungeonCountList'];
             raids: components['schemas']['RaidCountList'];
             worldEvents: number;
+            timeTrials?: components['schemas']['TimeTrialProgress'];
             lootruns: number;
             caves: number;
             completedQuests: number;
@@ -1312,8 +1386,10 @@ export interface components {
             dungeons: components['schemas']['DungeonCountList'] | null;
             raids: components['schemas']['RaidCountList'] | null;
             worldEvents: number;
+            timeTrials?: components['schemas']['TimeTrialProgress'];
             lootruns: number;
             caves: number;
+            /** @description Completed quest display names, for example Taproot. */
             quests: string[];
             restrictions: {
                 [key: string]: boolean;
@@ -1619,6 +1695,7 @@ export interface components {
             dungeons?: components['schemas']['DungeonCountList'];
             raids?: components['schemas']['RaidCountList'];
             worldEvents?: number;
+            timeTrials?: components['schemas']['TimeTrialProgress'];
             lootruns?: number;
             caves?: number;
             completedQuests?: number;
@@ -1638,6 +1715,11 @@ export interface components {
         };
         /** GuildMember */
         GuildMember: {
+            rank?: string;
+            supportRank?: string | null;
+            shortenedRank?: string | null;
+            legacyRankColour?: components['schemas']['LegacyRankColour'] | null;
+            rankBadge?: string | null;
             /** Format: uuid */
             uuid?: string;
             username?: string;
@@ -1788,6 +1870,8 @@ export interface components {
         ItemSetName: 'boundless' | 'corrupted' | 'firemoss' | 'bony' | 'spore' | 'petal' | 'scrap' | 'beachside' | 'pigman' | 'toxic' | 'regal' | 'vexing' | 'voidglass' | 'cosmicFoundations' | 'snail' | 'thanosLegionnaire' | 'uth' | 'cosmic' | 'leaf' | 'tribal' | 'saint\'s' | 'visceral' | 'ascension' | 'ultramarine' | 'taigaElk' | 'clock' | 'nii' | 'moirai' | 'bleeding' | 'liffmail' | 'elf' | 'slime' | 'goblin' | 'ghostly' | 'horse' | 'snow' | 'skien\'s' | 'thunderRelic' | 'morph' | 'black' | 'earthRelic' | 'waterRelic' | 'relic' | 'outlaw' | 'silverfish' | 'nether' | 'fireRelic' | 'airRelic' | 'adventurer' | 'darkened' | 'bovine' | 'bear' | 'kaerynn' | 'villager' | 'spider' | 'conqueredSkies' | 'synchCore' | 'flashfire' | 'jester' | 'forgottenChronicles' | 'wynnterfest2016' | 'bandit\'s' | 'desert' | 'blackCatalyst' | 'constellation' | 'hallowynn2016';
         /** ItemRequirements */
         ItemRequirements: {
+            /** @description Display name of the required quest, for example Finding the Light. Omitted when the item has no quest requirement. */
+            quest?: string;
             level?: number;
             classRequirement?: string;
             strength?: number;
@@ -2256,25 +2340,174 @@ export interface components {
             resource: string;
             level: number;
         };
+        /**
+         * TimeTrialType
+         * @enum {string}
+         */
+        TimeTrialType: 'TIME_TRIAL';
+        /** TimeTrialLocation */
+        TimeTrialLocation: {
+            x: number;
+            y: number;
+            z: number;
+        };
+        /** TimeTrialRewardRange */
+        TimeTrialRewardRange: {
+            min: number;
+            max: number;
+        };
+        /** TimeTrialMedalChestsItemsItemsItemsTier */
+        TimeTrialMedalChestsItemsItemsItemsTier: string | number;
+        /** TimeTrialMedalChestsItemsItemsItems */
+        TimeTrialMedalChestsItemsItemsItems: {
+            name: string;
+            type: string;
+            amount: number;
+            tier: components['schemas']['TimeTrialMedalChestsItemsItemsItemsTier'] | null;
+        };
+        /** TimeTrialMedalChestsItems */
+        TimeTrialMedalChestsItems: {
+            amount: components['schemas']['TimeTrialRewardRange'];
+            items: components['schemas']['TimeTrialMedalChestsItemsItemsItems'][];
+        };
+        /** TimeTrialMedal */
+        TimeTrialMedal: {
+            name: string;
+            /** @description Time threshold in seconds. */
+            requiredTime: number | null;
+            experience: number;
+            emeralds: components['schemas']['TimeTrialRewardRange'];
+            chests: components['schemas']['TimeTrialMedalChestsItems'][];
+        };
+        /** TimeTrialRewardsDailyTraitsItems */
+        TimeTrialRewardsDailyTraitsItems: {
+            trait: string;
+            limit: number | null;
+        };
+        /** TimeTrialRewardsDaily */
+        TimeTrialRewardsDaily: {
+            experience: number;
+            emeralds: components['schemas']['TimeTrialRewardRange'];
+            traits: components['schemas']['TimeTrialRewardsDailyTraitsItems'][];
+        };
+        /** TimeTrialRewards */
+        TimeTrialRewards: {
+            daily: components['schemas']['TimeTrialRewardsDaily'];
+            /** @description Reward text shown in the Content Book. */
+            content: string[];
+        };
+        /** TimeTrial */
+        TimeTrial: {
+            name: string;
+            /** @description Public identifier for the trial. */
+            internalName: string;
+            type: components['schemas']['TimeTrialType'];
+            subtitle: string | null;
+            lore: string[];
+            difficulty: string | null;
+            level: number | null;
+            length: string | null;
+            region: string | null;
+            requirements: {
+                [key: string]: unknown;
+            }[];
+            location: components['schemas']['TimeTrialLocation'] | null;
+            mounts: string[];
+            /** @description Time limit in seconds. */
+            timeLimit: number | null;
+            checkpoints: number;
+            medals: components['schemas']['TimeTrialMedal'][];
+            rewards: components['schemas']['TimeTrialRewards'];
+        };
         /** Map_getQuestCount_Response_200 */
         Map_getQuestCount_Response_200: {
             quests: number;
         };
+        /**
+         * SearchQueryGetParametersOnlySchemaItems
+         * @enum {string}
+         */
+        SearchQueryGetParametersOnlySchemaItems: 'players' | 'guilds' | 'items' | 'guilds_prefix' | 'territories' | 'discoveries' | 'abilities' | 'aspects' | 'quests' | 'articles';
+        /** GlobalSearchResultPlayersOneOf0 */
+        GlobalSearchResultPlayersOneOf0: {
+            username: string;
+        };
+        /** GlobalSearchResultPlayers0 */
+        GlobalSearchResultPlayers0: {
+            [key: string]: components['schemas']['GlobalSearchResultPlayersOneOf0'];
+        };
+        /** GlobalSearchResultPlayers */
+        GlobalSearchResultPlayers: components['schemas']['GlobalSearchResultPlayers0'] | string[];
         /** SearchGuildResult */
         SearchGuildResult: {
             name: string;
             prefix: string;
+            /** @description Guild banner, when set. */
+            banner?: components['schemas']['GuildBanner'];
         };
+        /** GlobalSearchResultGuilds0 */
+        GlobalSearchResultGuilds0: {
+            [key: string]: components['schemas']['SearchGuildResult'];
+        };
+        /** GlobalSearchResultGuilds */
+        GlobalSearchResultGuilds: components['schemas']['GlobalSearchResultGuilds0'] | string[];
+        /** GlobalSearchResultItems */
+        GlobalSearchResultItems: components['schemas']['ItemDatabaseFull'] | string[];
+        /** GlobalSearchResultGuildsPrefix0 */
+        GlobalSearchResultGuildsPrefix0: {
+            [key: string]: components['schemas']['SearchGuildResult'];
+        };
+        /** GlobalSearchResultGuildsPrefix */
+        GlobalSearchResultGuildsPrefix: components['schemas']['GlobalSearchResultGuildsPrefix0'] | string[];
         /** SearchTerritoryResult */
         SearchTerritoryResult: {
             start: unknown[];
             end: unknown[];
         };
+        /** GlobalSearchResultTerritories0 */
+        GlobalSearchResultTerritories0: {
+            [key: string]: components['schemas']['SearchTerritoryResult'];
+        };
+        /** GlobalSearchResultTerritories */
+        GlobalSearchResultTerritories: components['schemas']['GlobalSearchResultTerritories0'] | string[];
         /** SearchDiscoveryResult */
         SearchDiscoveryResult: {
             start: unknown[];
             end: unknown[];
         };
+        /** GlobalSearchResultDiscoveries0 */
+        GlobalSearchResultDiscoveries0: {
+            [key: string]: components['schemas']['SearchDiscoveryResult'];
+        };
+        /** GlobalSearchResultDiscoveries */
+        GlobalSearchResultDiscoveries: components['schemas']['GlobalSearchResultDiscoveries0'] | string[];
+        /**
+         * SearchArticleResultType
+         * @enum {string}
+         */
+        SearchArticleResultType: 'blog' | 'event' | 'giveaway' | 'poll' | 'unknown';
+        /**
+         * PublisherArticleTag
+         * @enum {string}
+         */
+        PublisherArticleTag: 'hotfix' | 'update' | 'announcement' | 'event';
+        /** SearchArticleResult */
+        SearchArticleResult: {
+            pk: number;
+            type: components['schemas']['SearchArticleResultType'];
+            title: string;
+            recap?: string;
+            tags?: components['schemas']['PublisherArticleTag'][];
+            /** Format: date-time */
+            publishedAt?: string;
+        };
+        /** GlobalSearchResultArticles0 */
+        GlobalSearchResultArticles0: components['schemas']['SearchArticleResult'][];
+        /**
+         * GlobalSearchResultArticles
+         * @description Matching articles, or titles when limited is enabled.
+         */
+        GlobalSearchResultArticles: components['schemas']['GlobalSearchResultArticles0'] | string[];
         /** GuildEntryScore */
         GuildEntryScore: number;
         /** LeaderboardMetadataXpPlaytime */
@@ -2409,6 +2642,7 @@ export interface components {
         };
         /** PublisherArticle */
         PublisherArticle: {
+            tags: components['schemas']['PublisherArticleTag'][];
             id: number;
             type: components['schemas']['PublisherArticleType'];
             created_by: string;
@@ -2444,6 +2678,7 @@ export interface components {
         };
         /** PublisherArticleSummary */
         PublisherArticleSummary: {
+            tags: components['schemas']['PublisherArticleTag'][];
             pk: number;
             title: string;
             type: components['schemas']['PublisherArticleType'];
@@ -2480,22 +2715,14 @@ export interface components {
         /** GlobalSearchResult */
         GlobalSearchResult: {
             query: string;
-            guilds?: {
-                [key: string]: components['schemas']['SearchGuildResult'];
-            };
-            items?: components['schemas']['ItemDatabaseFull'];
-            guildsPrefix?: {
-                [key: string]: components['schemas']['SearchGuildResult'];
-            };
-            territories?: {
-                [key: string]: components['schemas']['SearchTerritoryResult'];
-            };
-            discoveries?: {
-                [key: string]: components['schemas']['SearchDiscoveryResult'];
-            };
-            players?: {
-                [key: string]: components['schemas']['SearchPlayerResult'];
-            };
+            guilds?: components['schemas']['GlobalSearchResultGuilds'];
+            items?: components['schemas']['GlobalSearchResultItems'];
+            guildsPrefix?: components['schemas']['GlobalSearchResultGuildsPrefix'];
+            territories?: components['schemas']['GlobalSearchResultTerritories'];
+            discoveries?: components['schemas']['GlobalSearchResultDiscoveries'];
+            /** @description Matching articles, or titles when limited is enabled. */
+            articles?: components['schemas']['GlobalSearchResultArticles'];
+            players?: components['schemas']['GlobalSearchResultPlayers'];
         };
         PlayerMultiSelector: components['schemas']['Error'] & {
             objects?: {
@@ -3528,6 +3755,26 @@ export interface operations {
             };
         };
     };
+    map_listTimeTrials: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Time trial metadata. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['TimeTrial'][];
+                };
+            };
+        };
+    };
     map_getQuestCount: {
         parameters: {
             query?: never;
@@ -3551,8 +3798,10 @@ export interface operations {
     search_globalSearch: {
         parameters: {
             query?: {
-                /** @description Restrict global search to one result category. */
-                only?: string;
+                /** @description Comma-separated result categories, such as `?only=quests,articles`. Omit to search all categories. */
+                only?: components['schemas']['SearchQueryGetParametersOnlySchemaItems'][];
+                /** @description Return names or titles for supported result categories. Use `limited=true`. */
+                limited?: boolean;
             };
             header?: never;
             path: {
@@ -3701,6 +3950,48 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['PublisherArticleList'];
+                };
+            };
+        };
+    };
+    news_searchPublisherArticles: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path: {
+                article_type: components['schemas']['PublisherArticleType'];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json': {
+                    /** @description Partial article title. */
+                    query?: string;
+                    /** @description Tags to match. Unknown tags are ignored. */
+                    tags?: components['schemas']['PublisherArticleTag'][];
+                };
+            };
+        };
+        responses: {
+            /** @description Paginated article search results. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PublisherArticleList'];
+                };
+            };
+            /** @description Invalid JSON body or invalid search filters. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
                 };
             };
         };

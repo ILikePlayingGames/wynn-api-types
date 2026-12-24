@@ -1,6 +1,6 @@
 {
   "name": "wynn-api-types",
-  "version": "3.7.3",
+  "version": "3.7.4",
   "description": "TypeScript types for the Wynncraft API",
   "author": "ILikePlayingGames",
   "license": "MIT",
@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
+    "@stylistic/eslint-plugin": "^6.1.1",
     "@types/node": "^26.6.4",
     "eslint": "^10.4.1",
     "openapi-typescript": "^7.13.0",
@@ -42,6 +42,6 @@
     "typescript-eslint": "^8.57.0"
   },
   "dependencies": {
-    "@fastify/deepmerge": "^3.2.1"
+    "@fastify/deepmerge": "^4.0.0"
   }
 }
